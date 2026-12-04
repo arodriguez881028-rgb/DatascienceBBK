@@ -57,7 +57,12 @@ class RingDeEntrenamiento(gym.Env):
         self.env.reset(seed=seed)
         self.sparring_actual = random.choice(self.lista_sparrings)
 
-        if self.alternar_turno and random.random() < 0.5:
+        asiento_solicitado = (options or {}).get("jugador")
+        if asiento_solicitado in ("player_0", "player_1"):
+            self.id_agente = asiento_solicitado
+            if self.id_agente == "player_1":
+                self._ejecutar_turno_sparring()
+        elif self.alternar_turno and random.random() < 0.5:
             self.id_agente = "player_1"
             self._ejecutar_turno_sparring()
         else:
